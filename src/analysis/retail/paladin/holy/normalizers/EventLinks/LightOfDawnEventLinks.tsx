@@ -7,7 +7,6 @@ import {
   LIGHT_OF_DAWN_SOURCE,
   MED_BUFFER_MS,
   SHORT_BUFFER_MS,
-  UNENDING_LIGHT,
 } from './EventLinkConstants';
 
 export const LIGHT_OF_DAWN_EVENT_LINKS: EventLink[] = [
@@ -38,20 +37,6 @@ export const LIGHT_OF_DAWN_EVENT_LINKS: EventLink[] = [
     anyTarget: true,
     isActive(c) {
       return c.hasTalent(TALENTS.EMPYREAN_LEGACY_HOLY_TALENT);
-    },
-  },
-  // Attribute Light of Dawn to Unending Light Removal
-  {
-    linkRelation: UNENDING_LIGHT,
-    linkingEventId: SPELLS.UNENDING_LIGHT_BUFF.id,
-    linkingEventType: EventType.RemoveBuff,
-    referencedEventId: SPELLS.LIGHT_OF_DAWN_HEAL.id,
-    referencedEventType: EventType.Heal,
-    maximumLinks: 5,
-    backwardBufferMs: SHORT_BUFFER_MS,
-    anyTarget: true,
-    isActive(c) {
-      return c.hasTalent(TALENTS.UNENDING_LIGHT_TALENT);
     },
   },
 ];

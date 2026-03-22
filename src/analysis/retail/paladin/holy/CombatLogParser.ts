@@ -30,8 +30,10 @@ import CritRacial from './modules/racials/CritRacial';
 import DevotionAuraDamageReduction from './modules/spells/DevotionAuraDamageReduction';
 import FillerFlashOfLight from './modules/spells/FillerFlashOfLight';
 import LightOfDawn from './modules/spells/LightOfDawn';
+import UnendingLight from './modules/spells/UnendingLight';
 import AvengingCrusader from './modules/talents/AvengingCrusader';
 import CrusadersMight from './modules/talents/CrusadersMight';
+import DivineRevelations from './modules/talents/DivineRevelations';
 import BeaconOfVirtueNormalizer from './normalizers/BeaconOfVirtue';
 import LightOfDawnNormalizer from './normalizers/LightOfDawn';
 import CastLinkNormalizer from './normalizers/CastLinkNormalizer';
@@ -95,6 +97,7 @@ class CombatLogParser extends CoreCombatLogParser {
     overhealing: Overhealing,
     fillerFlashOfLight: FillerFlashOfLight,
     lightOfDawn: LightOfDawn,
+    unendingLight: UnendingLight,
     hammerOfWrath: HammerOfWrath,
     builderUse: BuilderUse,
 
@@ -114,6 +117,7 @@ class CombatLogParser extends CoreCombatLogParser {
     divinePurpose: DivinePurpose,
     crusadersMight: CrusadersMight,
     avengingCrusader: AvengingCrusader,
+    divineRevelations: DivineRevelations,
     divineToll: DivineToll,
     averageLODDistance: AverageLODDistance,
     imbuedInfusion: ImbuedInfusion,

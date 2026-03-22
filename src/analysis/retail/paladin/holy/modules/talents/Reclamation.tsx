@@ -4,7 +4,7 @@ import TALENTS, { TALENTS_PALADIN } from 'common/TALENTS/paladin';
 import { SpellLink } from 'interface';
 import Analyzer, { SELECTED_PLAYER, Options } from 'parser/core/Analyzer';
 import { calculateEffectiveDamage, calculateEffectiveHealing } from 'parser/core/EventCalculateLib';
-import Events, { CastEvent, DamageEvent, HealEvent, ResourceChangeEvent } from 'parser/core/Events';
+import Events, { DamageEvent, HealEvent, ResourceChangeEvent } from 'parser/core/Events';
 import ItemDamageDone from 'parser/ui/ItemDamageDone';
 import ItemHealingDone from 'parser/ui/ItemHealingDone';
 import ItemManaGained from 'parser/ui/ItemManaGained';
@@ -14,11 +14,8 @@ import TalentSpellText from 'parser/ui/TalentSpellText';
 import { RECLAMATION_MAX_INCREASE } from '../../constants';
 
 class Reclamation extends Analyzer {
-  lastCast = 0;
-
   healing = 0;
-
-  resourceGained: Map<number, number> = new Map<number, number>();
+  manaGained = 0;
   damageDone = 0;
 
   constructor(options: Options) {
@@ -26,23 +23,15 @@ class Reclamation extends Analyzer {
 
     this.active = this.selectedCombatant.hasTalent(TALENTS.RECLAMATION_TALENT);
 
-    this.addEventListener(
-      Events.cast.spell([TALENTS.HOLY_SHOCK_TALENT, SPELLS.CRUSADER_STRIKE]).by(SELECTED_PLAYER),
-      this.cast,
-    );
     this.addEventListener(Events.heal.spell(SPELLS.HOLY_SHOCK_HEAL).by(SELECTED_PLAYER), this.heal);
     this.addEventListener(
-      Events.damage.spell([SPELLS.CRUSADER_STRIKE, SPELLS.HOLY_SHOCK_DAMAGE]).by(SELECTED_PLAYER),
+      Events.damage.spell(SPELLS.HOLY_SHOCK_DAMAGE).by(SELECTED_PLAYER),
       this.damage,
     );
     this.addEventListener(
       Events.resourcechange.spell(SPELLS.RECLAMATION_CAST).by(SELECTED_PLAYER),
       this.mana,
     );
-  }
-
-  cast(event: CastEvent) {
-    this.lastCast = event.ability.guid;
   }
 
   heal(event: HealEvent) {
@@ -63,21 +52,10 @@ class Reclamation extends Analyzer {
   }
 
   mana(event: ResourceChangeEvent) {
-    if (!this.lastCast) {
-      return;
-    }
-
-    this.resourceGained.set(
-      this.lastCast,
-      (this.resourceGained.get(this.lastCast) || 0) + event.resourceChange,
-    );
+    this.manaGained += event.resourceChange;
   }
 
   statistic() {
-    const totalMana =
-      (this.resourceGained.get(TALENTS.HOLY_SHOCK_TALENT.id) || 0) +
-      (this.resourceGained.get(SPELLS.CRUSADER_STRIKE.id) || 0);
-
     return (
       <Statistic
         category={STATISTIC_CATEGORY.TALENTS}
@@ -88,11 +66,7 @@ class Reclamation extends Analyzer {
             <div>Damage Done: {formatNumber(this.damageDone)}</div>
             <div>
               Mana from <SpellLink spell={TALENTS_PALADIN.HOLY_SHOCK_TALENT} />:{' '}
-              {formatNumber(this.resourceGained.get(TALENTS.HOLY_SHOCK_TALENT.id) || 0)}
-            </div>
-            <div>
-              Mana from <SpellLink spell={SPELLS.CRUSADER_STRIKE} />:{' '}
-              {formatNumber(this.resourceGained.get(SPELLS.CRUSADER_STRIKE.id) || 0)}
+              {formatNumber(this.manaGained)}
             </div>
           </>
         }
@@ -105,7 +79,7 @@ class Reclamation extends Analyzer {
             <ItemDamageDone amount={this.damageDone} />
           </div>
           <div>
-            <ItemManaGained amount={totalMana} useAbbrev customLabel="mana" />
+            <ItemManaGained amount={this.manaGained} useAbbrev customLabel="mana" />
           </div>
         </TalentSpellText>
       </Statistic>

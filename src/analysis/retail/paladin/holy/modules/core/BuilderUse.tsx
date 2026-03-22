@@ -18,6 +18,7 @@ export default class BuilderUse extends Analyzer {
   divineTollBuilderCasts = 0;
   crusaderStrikeBuilderCasts = 0;
   holyShockBuilderCasts = 0;
+  holyPrismBuilderCasts = 0;
 
   constructor(options: Options) {
     super(options);
@@ -44,6 +45,10 @@ export default class BuilderUse extends Analyzer {
     this.addEventListener(
       Events.resourcechange.by(SELECTED_PLAYER).spell(TALENTS.HOLY_SHOCK_TALENT),
       this.onHolyShockCast,
+    );
+    this.addEventListener(
+      Events.resourcechange.by(SELECTED_PLAYER).spell(TALENTS.HOLY_PRISM_TALENT),
+      this.onHolyPrismCast,
     );
   }
 
@@ -82,6 +87,12 @@ export default class BuilderUse extends Analyzer {
         label: TALENTS.HOLY_SHOCK_TALENT.name,
         spellId: TALENTS.HOLY_SHOCK_TALENT.id,
         value: this.holyShockBuilderCasts,
+      },
+      {
+        color: SPELL_COLORS.HOLY_PRISM,
+        label: TALENTS.HOLY_PRISM_TALENT.name,
+        spellId: TALENTS.HOLY_PRISM_TALENT.id,
+        value: this.holyPrismBuilderCasts,
       },
       {
         color: '#A93226',
@@ -139,5 +150,8 @@ export default class BuilderUse extends Analyzer {
   }
   private onHolyShockCast(event: ResourceChangeEvent) {
     this.holyShockBuilderCasts += 1;
+  }
+  private onHolyPrismCast(event: ResourceChangeEvent) {
+    this.holyPrismBuilderCasts += 1;
   }
 }
