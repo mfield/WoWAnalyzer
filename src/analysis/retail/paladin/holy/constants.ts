@@ -40,13 +40,13 @@ export const ABILITIES_AFFECTED_BY_MASTERY = [
 ];
 
 // Talent Constants
-export const BLESSING_OF_ANSHE_INCREASE = 2.0;
+export const BLESSING_OF_ANSHE_INCREASE = 0.15;
 export const DIVINE_REVELATIONS_INCREASE = 0.2;
 export const PROTECTION_OF_TYR_INCREASE = 0.1;
 export const RECLAMATION_MAX_INCREASE = 0.5;
 export const RISING_SUNLIGHT_MAX_INCREASE = 0.1;
 export const UNENDING_LIGHT_INCREASE = 0.05; // per stack
-export const GLEAMING_RAYS_INCREASE = 0.05;
+export const GLEAMING_RAYS_INCREASE = 0.03;
 export const BLESSING_OF_SEASONS_DURATION = 30;
 export const BLESSING_OF_SPRING_INCREASE = 0.15;
 export const BLESSING_OF_SPRING_TAKEN_INCREASE = 0.3;
@@ -60,8 +60,6 @@ export const IMBUED_INFUSIONS_REDUCTION = 1000;
 export const TIRIONS_DEVOTION_REDUCTION = 1500; // per holy power
 export const LIGHTS_PROTECTION_DAMAGE_REDUCTION = 0.05;
 export const JUDGMENT_OF_LIGHT_HEALS = 5;
-export const SOLAR_GRACE_INCREASE = 0.02; // per stack
-export const SECOND_SUNRISE_CHANCE = 0.15;
 
 // Beacon Constants & Functions
 export const BEACON_TRANSFERING_ABILITIES = {

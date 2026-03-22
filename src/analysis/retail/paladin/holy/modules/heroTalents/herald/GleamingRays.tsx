@@ -2,7 +2,6 @@ import {
   DAMAGE_HOLY_POWER_SPENDERS,
   HEALING_HOLY_POWER_SPENDERS,
 } from 'analysis/retail/paladin/shared/constants';
-import SPELLS from 'common/SPELLS';
 import TALENTS from 'common/TALENTS/paladin';
 import Analyzer, { Options, SELECTED_PLAYER } from 'parser/core/Analyzer';
 import {
@@ -25,29 +24,9 @@ class GleamingRays extends Analyzer {
   overhealing = 0;
   damageDone = 0;
 
-  dawnlightsActive = 0;
-
   constructor(args: Options) {
     super(args);
     this.active = this.selectedCombatant.hasTalent(TALENTS.GLEAMING_RAYS_TALENT);
-
-    this.addEventListener(
-      Events.applybuff.by(SELECTED_PLAYER).spell(SPELLS.DAWNLIGHT_HEAL),
-      this.onApply,
-    );
-    this.addEventListener(
-      Events.removebuff.by(SELECTED_PLAYER).spell(SPELLS.DAWNLIGHT_HEAL),
-      this.onRemove,
-    );
-
-    this.addEventListener(
-      Events.applydebuff.by(SELECTED_PLAYER).spell(SPELLS.DAWNLIGHT_DAMAGE),
-      this.onApply,
-    );
-    this.addEventListener(
-      Events.removedebuff.by(SELECTED_PLAYER).spell(SPELLS.DAWNLIGHT_DAMAGE),
-      this.onRemove,
-    );
 
     this.addEventListener(
       Events.heal.by(SELECTED_PLAYER).spell(HEALING_HOLY_POWER_SPENDERS),
@@ -60,24 +39,12 @@ class GleamingRays extends Analyzer {
   }
 
   onHeal(event: HealEvent) {
-    if (this.dawnlightsActive > 0) {
-      this.healingDone += calculateEffectiveHealing(event, GLEAMING_RAYS_INCREASE);
-      this.overhealing += calculateOverhealing(event, GLEAMING_RAYS_INCREASE);
-    }
+    this.healingDone += calculateEffectiveHealing(event, GLEAMING_RAYS_INCREASE);
+    this.overhealing += calculateOverhealing(event, GLEAMING_RAYS_INCREASE);
   }
 
   onDamage(event: DamageEvent) {
-    if (this.dawnlightsActive > 0) {
-      this.damageDone += calculateEffectiveDamage(event, GLEAMING_RAYS_INCREASE);
-    }
-  }
-
-  onApply() {
-    this.dawnlightsActive += 1;
-  }
-
-  onRemove() {
-    this.dawnlightsActive -= 1;
+    this.damageDone += calculateEffectiveDamage(event, GLEAMING_RAYS_INCREASE);
   }
 
   statistic() {

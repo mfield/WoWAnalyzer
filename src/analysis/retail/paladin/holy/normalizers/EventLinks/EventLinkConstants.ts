@@ -8,13 +8,13 @@ export const AC_CRUSADER_STRIKE = 'AvengingCrusaderCrusaderStrike';
 export const AC_JUDGMENT = 'AvengingCrusaderJudgment';
 
 // Light of Dawn
+export const LIGHT_OF_DAWN_SOURCE = 'LightOfDawnSource';
 export const UNENDING_LIGHT = 'UnendingLight';
 export const EMPYREAN_LEGACY = 'EmpyreanLegacy';
 
 // Hero Talent
 // Herald of the Sun
 export const AURORA_DIVINE_PURPOSE = 'AuroraDivinePurpose';
-export const BLESSING_OF_ANSHE = 'BlessingOfAnshe';
 export const SECOND_SUNRISE = 'SecondSunrise';
 
 // Lightsmith

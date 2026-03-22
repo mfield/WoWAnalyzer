@@ -1,15 +1,31 @@
 import SPELLS from 'common/SPELLS';
 import TALENTS from 'common/TALENTS/paladin';
 import { EventLink } from 'parser/core/EventLinkNormalizer';
-import { EventType } from 'parser/core/Events';
+import { EventType, HasRelatedEvent } from 'parser/core/Events';
 import {
   EMPYREAN_LEGACY,
+  LIGHT_OF_DAWN_SOURCE,
   MED_BUFFER_MS,
   SHORT_BUFFER_MS,
   UNENDING_LIGHT,
 } from './EventLinkConstants';
 
 export const LIGHT_OF_DAWN_EVENT_LINKS: EventLink[] = [
+  // Attribute initial Light of Dawn heal events to their cast.
+  {
+    linkRelation: LIGHT_OF_DAWN_SOURCE,
+    reverseLinkRelation: LIGHT_OF_DAWN_SOURCE,
+    linkingEventId: TALENTS.LIGHT_OF_DAWN_TALENT.id,
+    linkingEventType: EventType.Cast,
+    referencedEventId: SPELLS.LIGHT_OF_DAWN_HEAL.id,
+    referencedEventType: EventType.Heal,
+    maximumLinks: 5,
+    forwardBufferMs: SHORT_BUFFER_MS,
+    anyTarget: true,
+    additionalCondition(_, referencedEvent) {
+      return !HasRelatedEvent(referencedEvent, LIGHT_OF_DAWN_SOURCE);
+    },
+  },
   // Attribute Light of Dawn events to Empyrean Legacy being consumed
   {
     linkRelation: EMPYREAN_LEGACY,
