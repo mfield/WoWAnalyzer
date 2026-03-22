@@ -69,7 +69,7 @@ class ImbuedInfusion extends Analyzer {
       this.wastedHolyShockReductionCount += 1;
       const timeWasted =
         this.talentedCooldownReductionMs +
-        this.globalCooldown.getGlobalCooldownDuration(SPELLS.CRUSADER_STRIKE.id);
+        this.globalCooldown.getGlobalCooldownDuration(SPELLS.CRUSADER_STRIKE_HOLY.id);
       const holyShockCooldown = this.spellUsable.fullCooldownDuration(TALENTS.HOLY_SHOCK_TALENT.id);
       this.holyShocksCastsLost += timeWasted / holyShockCooldown;
 

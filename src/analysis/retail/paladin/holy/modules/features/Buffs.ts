@@ -24,10 +24,10 @@ class Buffs extends CoreAuras {
       },
       // Throughput cooldowns
       {
-        spellId: TALENTS.AVENGING_CRUSADER_TALENT.id,
+        spellId: SPELLS.AVENGING_CRUSADER.id,
         enabled: combatant.hasTalent(TALENTS.AVENGING_CRUSADER_TALENT),
         timelineHighlight: true,
-        triggeredBySpellId: TALENTS.AVENGING_CRUSADER_TALENT.id,
+        triggeredBySpellId: SPELLS.AVENGING_CRUSADER.id,
       },
       {
         spellId: TALENTS.AVENGING_WRATH_TALENT.id,

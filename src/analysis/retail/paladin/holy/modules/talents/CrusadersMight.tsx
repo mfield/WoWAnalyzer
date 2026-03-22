@@ -41,7 +41,9 @@ class CrusadersMight extends Analyzer {
     this.active = this.selectedCombatant.hasTalent(TALENTS.CRUSADERS_MIGHT_TALENT);
 
     this.addEventListener(
-      Events.cast.by(SELECTED_PLAYER).spell([SPELLS.CRUSADER_STRIKE, TALENTS.HOLY_SHOCK_TALENT]),
+      Events.cast
+        .by(SELECTED_PLAYER)
+        .spell([SPELLS.CRUSADER_STRIKE_HOLY, TALENTS.HOLY_SHOCK_TALENT]),
       this.onCast,
     );
   }
@@ -59,7 +61,7 @@ class CrusadersMight extends Analyzer {
     if (effectiveCdr === 0) {
       if (event.ability.guid === TALENTS.HOLY_SHOCK_TALENT.id) {
         this.wastedHolyShockCDRCount += 1;
-      } else if (event.ability.guid === SPELLS.CRUSADER_STRIKE.id) {
+      } else if (event.ability.guid === SPELLS.CRUSADER_STRIKE_HOLY.id) {
         this.wastedCrusaderStrikeCDRCount += 1;
       }
       const timeWasted =
@@ -115,7 +117,7 @@ class CrusadersMight extends Analyzer {
                     casts with <SpellLink spell={SPELLS.JUDGMENT_CAST_HOLY} /> available
                   </li>
                   <li>
-                    <SpellLink spell={SPELLS.CRUSADER_STRIKE} />:{' '}
+                    <SpellLink spell={SPELLS.CRUSADER_STRIKE_HOLY} />:{' '}
                     {this.wastedCrusaderStrikeCDRCount} casts with{' '}
                     <SpellLink spell={SPELLS.JUDGMENT_CAST_HOLY} /> available
                   </li>

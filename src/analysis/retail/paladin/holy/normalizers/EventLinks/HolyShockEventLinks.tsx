@@ -37,7 +37,7 @@ export const HOLY_SHOCK_EVENT_LINKS: EventLink[] = [
     linkingEventType: EventType.Cast,
     referencedEventId: [SPELLS.HOLY_SHOCK_HEAL.id, SPELLS.HOLY_SHOCK_DAMAGE.id],
     referencedEventType: [EventType.Heal, EventType.Damage],
-    maximumLinks: 6, // 10.1.5 bug -- divine toll sends 6 instead of 5
+    maximumLinks: 5, // midnight update: confirmed 5 holy shocks
     forwardBufferMs: MED_BUFFER_MS,
     anyTarget: true,
     additionalCondition(_, referencedEvent) {

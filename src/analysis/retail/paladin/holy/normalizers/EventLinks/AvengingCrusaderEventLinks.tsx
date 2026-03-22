@@ -8,7 +8,7 @@ export const AVENGING_CRUSADER_EVENT_LINKS: EventLink[] = [
   // attribute avenging wrath heals to crusader strike
   {
     linkRelation: AC_CRUSADER_STRIKE,
-    linkingEventId: SPELLS.CRUSADER_STRIKE.id,
+    linkingEventId: SPELLS.CRUSADER_STRIKE_HOLY.id,
     linkingEventType: EventType.Damage,
     referencedEventId: [
       SPELLS.AVENGING_CRUSADER_HEAL_CRIT.id,

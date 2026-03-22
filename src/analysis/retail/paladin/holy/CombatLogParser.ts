@@ -70,6 +70,7 @@ import DivineGuidance from './modules/heroTalents/lightsmith/DivineGuidance';
 import HolyArmaments from './modules/heroTalents/lightsmith/HolyArmaments';
 import LayingDownArms from './modules/heroTalents/lightsmith/LayingDownArms';
 import Valiance from './modules/heroTalents/lightsmith/Valiance';
+import S1TierSet from './modules/tier/S1TierSet';
 
 import Lightbearer from '../shared/Lightbearer';
 
@@ -163,6 +164,7 @@ class CombatLogParser extends CoreCombatLogParser {
     hpmDetails: HealingEfficiencyDetails,
 
     // Tier Sets
+    s1TierSet: S1TierSet,
   };
   static guide = Guide;
 }

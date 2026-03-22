@@ -6,7 +6,7 @@ import CoreAlwaysBeCastingHealing from 'parser/shared/modules/AlwaysBeCastingHea
 
 const debug = false;
 
-const AVENGING_CRUSADER_SPELLS = [SPELLS.CRUSADER_STRIKE.id, SPELLS.JUDGMENT_CAST_HOLY.id];
+const AVENGING_CRUSADER_SPELLS = [SPELLS.CRUSADER_STRIKE_HOLY.id, SPELLS.JUDGMENT_CAST_HOLY.id];
 
 class AlwaysBeCasting extends CoreAlwaysBeCastingHealing {
   hasAC = false;
@@ -25,10 +25,6 @@ class AlwaysBeCasting extends CoreAlwaysBeCastingHealing {
     this.HEALING_ABILITIES_ON_GCD.push(TALENTS.HOLY_PRISM_TALENT.id);
 
     this.hasAC = this.selectedCombatant.hasTalent(TALENTS.AVENGING_CRUSADER_TALENT);
-
-    if (this.selectedCombatant.hasTalent(TALENTS.CRUSADERS_MIGHT_TALENT)) {
-      this.HEALING_ABILITIES_ON_GCD.push(SPELLS.CRUSADER_STRIKE.id);
-    }
   }
 
   isHealingAbility(event: EndChannelEvent | GlobalCooldownEvent) {
@@ -47,7 +43,7 @@ class AlwaysBeCasting extends CoreAlwaysBeCastingHealing {
 
     if (
       this.hasAC &&
-      this.selectedCombatant.hasBuff(TALENTS.AVENGING_CRUSADER_TALENT.id, event.timestamp) &&
+      this.selectedCombatant.hasBuff(SPELLS.AVENGING_CRUSADER.id, event.timestamp) &&
       AVENGING_CRUSADER_SPELLS.includes(spellId)
     ) {
       return true;

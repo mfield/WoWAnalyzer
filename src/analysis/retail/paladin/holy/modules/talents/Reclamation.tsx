@@ -18,6 +18,14 @@ class Reclamation extends Analyzer {
   manaGained = 0;
   damageDone = 0;
 
+  private isAvengingCrusaderCrusaderStrike(spellId: number, timestamp: number) {
+    return (
+      spellId === SPELLS.CRUSADER_STRIKE_HOLY.id &&
+      this.selectedCombatant.hasTalent(TALENTS.AVENGING_CRUSADER_TALENT) &&
+      this.selectedCombatant.hasBuff(SPELLS.AVENGING_CRUSADER.id, timestamp)
+    );
+  }
+
   constructor(options: Options) {
     super(options);
 
@@ -42,6 +50,12 @@ class Reclamation extends Analyzer {
   }
 
   damage(event: DamageEvent) {
+    if (
+      event.ability.guid === SPELLS.CRUSADER_STRIKE_HOLY.id &&
+      !this.isAvengingCrusaderCrusaderStrike(event.ability.guid, event.timestamp)
+    ) {
+      return;
+    }
     if (!event.hitPoints || !event.maxHitPoints) {
       return;
     }

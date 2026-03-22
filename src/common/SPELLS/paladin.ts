@@ -13,6 +13,11 @@ const spells = {
     name: 'Crusader Strike',
     icon: 'spell_holy_crusaderstrike',
   },
+  CRUSADER_STRIKE_HOLY: {
+    id: 1279187,
+    name: 'Crusader Strike',
+    icon: 'spell_holy_crusaderstrike',
+  },
   JUDGMENT_CAST: {
     id: 20271,
     name: 'Judgment',

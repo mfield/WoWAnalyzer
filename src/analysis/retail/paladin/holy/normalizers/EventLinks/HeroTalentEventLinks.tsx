@@ -79,7 +79,7 @@ const LIGHTSMITH_EVENT_LINKS: EventLink[] = [
     linkRelation: BLESSED_ASSURANCE,
     linkingEventId: SPELLS.BLESSED_ASSURANCE_BUFF.id,
     linkingEventType: EventType.RemoveBuff,
-    referencedEventId: SPELLS.CRUSADER_STRIKE.id,
+    referencedEventId: SPELLS.CRUSADER_STRIKE_HOLY.id,
     referencedEventType: EventType.Damage,
     maximumLinks: 1,
     forwardBufferMs: SHORT_BUFFER_MS,

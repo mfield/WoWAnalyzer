@@ -23,7 +23,6 @@ class Abilities extends CoreAbilities {
 
   spellbook(): SpellbookAbility<TrackedPaladinAbility>[] {
     const combatant = this.selectedCombatant;
-    const hasSanctifiedWrath = combatant.hasTalent(TALENTS.SANCTIFIED_WRATH_TALENT);
     const hasUnbreakable = combatant.hasTalent(TALENTS.UNBREAKABLE_SPIRIT_TALENT);
     const unbreakable = (baseCD: number) => {
       if (hasUnbreakable) {
@@ -36,12 +35,14 @@ class Abilities extends CoreAbilities {
       // Class Wide Abilities
       // Core
       {
-        spell: SPELLS.CRUSADER_STRIKE.id,
+        spell: SPELLS.CRUSADER_STRIKE_HOLY.id,
         category: SPELL_CATEGORY.ROTATIONAL,
         cooldown: hasted(7.8),
         gcd: {
           base: 1500,
         },
+        timelineCastableBuff: SPELLS.AVENGING_CRUSADER.id,
+        enabled: combatant.hasTalent(TALENTS.AVENGING_CRUSADER_TALENT),
       },
       {
         spell: SPELLS.SHIELD_OF_THE_RIGHTEOUS_HOLY.id,
@@ -286,11 +287,7 @@ class Abilities extends CoreAbilities {
         spell: TALENTS.HOLY_SHOCK_TALENT.id,
         category: SPELL_CATEGORY.ROTATIONAL,
         charges: combatant.hasTalent(TALENTS.LIGHTS_CONVICTION_TALENT) ? 2 : 1,
-        cooldown: (haste) => {
-          const swCdr =
-            hasSanctifiedWrath && combatant.hasBuff(TALENTS.AVENGING_WRATH_TALENT.id) ? 0.2 : 0;
-          return hasted(8.5 * (1 - swCdr))(haste);
-        },
+        cooldown: hasted(8.5),
         gcd: {
           base: 1500,
         },

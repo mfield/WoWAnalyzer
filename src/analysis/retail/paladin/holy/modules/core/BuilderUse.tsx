@@ -35,7 +35,7 @@ export default class BuilderUse extends Analyzer {
       this.onHammerOfWrathCast,
     );
     this.addEventListener(
-      Events.resourcechange.by(SELECTED_PLAYER).spell(SPELLS.CRUSADER_STRIKE),
+      Events.resourcechange.by(SELECTED_PLAYER).spell(SPELLS.CRUSADER_STRIKE_HOLY),
       this.onCrusaderStrikeCast,
     );
     this.addEventListener(
@@ -54,6 +54,13 @@ export default class BuilderUse extends Analyzer {
 
   get effectiveBuilderCasts() {
     return this.totalBuilderCasts - this.wastedBuilderCasts;
+  }
+
+  private isAvengingCrusaderActive(timestamp: number) {
+    return (
+      this.selectedCombatant.hasTalent(TALENTS.AVENGING_CRUSADER_TALENT) &&
+      this.selectedCombatant.hasBuff(SPELLS.AVENGING_CRUSADER.id, timestamp)
+    );
   }
 
   get chart() {
@@ -78,8 +85,8 @@ export default class BuilderUse extends Analyzer {
       },
       {
         color: SPELL_COLORS.CRUSADER_STRIKE,
-        label: SPELLS.CRUSADER_STRIKE.name,
-        spellId: SPELLS.CRUSADER_STRIKE.id,
+        label: SPELLS.CRUSADER_STRIKE_HOLY.name,
+        spellId: SPELLS.CRUSADER_STRIKE_HOLY.id,
         value: this.crusaderStrikeBuilderCasts,
       },
       {
@@ -140,6 +147,13 @@ export default class BuilderUse extends Analyzer {
     this.hammerOfWrathBuilderCasts += 1;
   }
   private onCrusaderStrikeCast(event: ResourceChangeEvent) {
+    if (!this.isAvengingCrusaderActive(event.timestamp)) {
+      return;
+    }
+    this.totalBuilderCasts += 1;
+    if (event.resourceChange - event.waste === 0) {
+      this.wastedBuilderCasts += 1;
+    }
     this.crusaderStrikeBuilderCasts += 1;
   }
   private onDivineTollCast(event: CastEvent) {

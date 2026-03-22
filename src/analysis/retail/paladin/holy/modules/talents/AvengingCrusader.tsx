@@ -9,7 +9,6 @@ import Events, {
   HealEvent,
   RemoveBuffEvent,
 } from 'parser/core/Events';
-import SpellUsable from 'parser/shared/modules/SpellUsable';
 import ItemHealingDone from 'parser/ui/ItemHealingDone';
 import STATISTIC_CATEGORY from 'parser/ui/STATISTIC_CATEGORY';
 import STATISTIC_ORDER from 'parser/ui/STATISTIC_ORDER';
@@ -27,18 +26,11 @@ import {
 
 /**
  * Avenging Crusader
- *
- *  You become the ultimate crusader of light, increasing your Crusader Strike, Judgment, and auto-attack damage by 30%.
- *  Crusader Strike and Judgment cool down 30% faster and heal up to 5 injured allies for 500% of the damage done, split evenly among them. Lasts 20 sec.
- *  Example Log: https://www.warcraftlogs.com/reports/Ht1XgQxaCGc8kbrA#fight=4&type=healing&source=13
  */
 class AvengingCrusader extends Analyzer {
   static dependencies = {
     beaconHealSource: BeaconHealSource,
-    spellUsable: SpellUsable,
   };
-
-  protected spellUsable!: SpellUsable;
 
   blessedAssuranceCrusaderStrikes: number[] = [];
 
@@ -46,7 +38,7 @@ class AvengingCrusader extends Analyzer {
   crits = 0;
 
   healingSource = {
-    [SPELLS.CRUSADER_STRIKE.id]: [0, 0],
+    [SPELLS.CRUSADER_STRIKE_HOLY.id]: [0, 0],
     [SPELLS.JUDGMENT_CAST_HOLY.id]: [0, 0],
     [TALENTS.BLESSED_ASSURANCE_TALENT.id]: [0, 0],
     [SPELLS.BEACON_OF_LIGHT_CAST_AND_BUFF.id]: [0, 0],
@@ -72,14 +64,6 @@ class AvengingCrusader extends Analyzer {
       this.onCrit,
     );
     this.addEventListener(Events.beacontransfer.by(SELECTED_PLAYER), this.onBeaconTransfer);
-    this.addEventListener(
-      Events.applybuff.spell(TALENTS.AVENGING_CRUSADER_TALENT),
-      this.onApplyBuff,
-    );
-    this.addEventListener(
-      Events.removebuff.spell(TALENTS.AVENGING_CRUSADER_TALENT),
-      this.onRemoveBuff,
-    );
 
     this.addEventListener(
       Events.removebuff.by(SELECTED_PLAYER).spell(SPELLS.BLESSED_ASSURANCE_BUFF),
@@ -87,7 +71,7 @@ class AvengingCrusader extends Analyzer {
     );
 
     this.addEventListener(
-      Events.damage.by(SELECTED_PLAYER).spell(SPELLS.CRUSADER_STRIKE),
+      Events.damage.by(SELECTED_PLAYER).spell(SPELLS.CRUSADER_STRIKE_HOLY),
       this.onCSDamage,
     );
 
@@ -122,7 +106,7 @@ class AvengingCrusader extends Analyzer {
 
       const spellId = this.blessedAssuranceCrusaderStrikes.includes(event.timestamp)
         ? TALENTS.BLESSED_ASSURANCE_TALENT.id
-        : SPELLS.CRUSADER_STRIKE.id;
+        : SPELLS.CRUSADER_STRIKE_HOLY.id;
 
       this.addToHealingSource(spellId, amount);
     }
@@ -164,20 +148,6 @@ class AvengingCrusader extends Analyzer {
     return this.healingSource[spellId][1] || 0;
   }
 
-  onApplyBuff() {
-    this.spellUsable.applyCooldownRateChange(
-      [SPELLS.JUDGMENT_CAST_HOLY.id, SPELLS.CRUSADER_STRIKE.id],
-      1.3,
-    );
-  }
-
-  onRemoveBuff() {
-    this.spellUsable.removeCooldownRateChange(
-      [SPELLS.JUDGMENT_CAST_HOLY.id, SPELLS.CRUSADER_STRIKE.id],
-      1.3,
-    );
-  }
-
   get critRate() {
     return this.crits / this.hits || 0;
   }
@@ -193,8 +163,8 @@ class AvengingCrusader extends Analyzer {
   getAvengingCrusaderDataItems() {
     const items = [
       {
-        spell: SPELLS.CRUSADER_STRIKE,
-        amount: this.getHealingSourceAmount(SPELLS.CRUSADER_STRIKE.id),
+        spell: SPELLS.CRUSADER_STRIKE_HOLY,
+        amount: this.getHealingSourceAmount(SPELLS.CRUSADER_STRIKE_HOLY.id),
         color: SPELL_COLORS.CRUSADER_STRIKE,
         subSpecs: [
           {
@@ -202,12 +172,12 @@ class AvengingCrusader extends Analyzer {
             color: SPELL_COLORS.BLESSED_ASSURANCE,
             amount: this.getHealingSourceAmount(TALENTS.BLESSED_ASSURANCE_TALENT.id),
             tooltip: this.getTooltip(
-              SPELLS.CRUSADER_STRIKE.id,
+              SPELLS.CRUSADER_STRIKE_HOLY.id,
               TALENTS.BLESSED_ASSURANCE_TALENT.id,
             ),
           },
         ],
-        tooltip: this.getTooltip(SPELLS.CRUSADER_STRIKE.id),
+        tooltip: this.getTooltip(SPELLS.CRUSADER_STRIKE_HOLY.id),
       },
       {
         spell: SPELLS.JUDGMENT_CAST_HOLY,

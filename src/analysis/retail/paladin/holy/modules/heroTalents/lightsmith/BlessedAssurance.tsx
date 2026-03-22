@@ -46,7 +46,7 @@ class BlessedAssurance extends Analyzer {
       this.onRemove,
     );
     this.addEventListener(
-      Events.damage.by(SELECTED_PLAYER).spell(SPELLS.CRUSADER_STRIKE),
+      Events.damage.by(SELECTED_PLAYER).spell(SPELLS.CRUSADER_STRIKE_HOLY),
       this.onDamage,
     );
     this.addEventListener(Events.beacontransfer.by(SELECTED_PLAYER), this.onBeaconTransfer);
@@ -121,13 +121,13 @@ class BlessedAssurance extends Analyzer {
               </>
             )}
             <SpellLink spell={TALENTS.BLESSED_ASSURANCE_TALENT} />{' '}
-            <SpellLink spell={SPELLS.CRUSADER_STRIKE} />
+            <SpellLink spell={SPELLS.CRUSADER_STRIKE_HOLY} />
             s: {this.blessedAssuranceCrusaderStrikes.length}
             <br />
             {this.hasAC && (
               <>
                 <SpellLink spell={TALENTS.BLESSED_ASSURANCE_TALENT} />{' '}
-                <SpellLink spell={SPELLS.CRUSADER_STRIKE} />s during{' '}
+                <SpellLink spell={SPELLS.CRUSADER_STRIKE_HOLY} />s during{' '}
                 <SpellLink spell={SPELLS.AVENGING_CRUSADER} />:{' '}
                 {this.blessedAssuranceCrusaderStrikesInsideAC}
                 <br />
